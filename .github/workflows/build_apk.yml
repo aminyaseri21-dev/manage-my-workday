@@ -35,6 +35,19 @@ jobs:
         run: |
           sed -i '/GridView.builder/,/shrinkWrap/{/textDirection: TextDirection.rtl,/d}' lib/main.dart
 
+      - name: Fix spread cascade syntax in ReportsScreen
+        run: |
+          python3 -c "
+          p = 'lib/main.dart'
+          s = open(p, encoding='utf-8').read()
+          old = '''..._selectedMonths.toList()
+                          ..sort()
+                          ..map((m) {'''
+          new = '''...(_selectedMonths.toList()..sort()).map((m) {'''
+          s = s.replace(old, new)
+          open(p, 'w', encoding='utf-8').write(s)
+          "
+
       - name: Install dependencies
         run: flutter pub get
 
