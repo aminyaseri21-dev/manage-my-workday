@@ -28,8 +28,11 @@ jobs:
       - name: Generate Android project files
         run: flutter create --project-name manage_my_workday --platforms=android .
 
-      - name: Fix invalid icon name
+      - name: Fix invalid icon name (safety)
         run: sed -i 's/Icons.money_bag/Icons.savings/g' lib/main.dart
+
+      - name: Remove invalid textDirection from GridView
+        run: sed -i '/GridView.builder/,/shrinkWrap/{/textDirection: TextDirection.rtl,/d}' lib/main.dart
 
       - name: Install dependencies
         run: flutter pub get
