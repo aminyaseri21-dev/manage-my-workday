@@ -28,6 +28,9 @@ jobs:
       - name: Generate Android project files
         run: flutter create --project-name manage_my_workday --platforms=android .
 
+      - name: Fix invalid icon name
+        run: sed -i 's/Icons.money_bag/Icons.savings/g' lib/main.dart
+
       - name: Install dependencies
         run: flutter pub get
 
